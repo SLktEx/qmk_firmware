@@ -1216,6 +1216,9 @@ void layer_on_qwerty_when_modifier(keyrecord_t *record) {
 };
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record){
+#ifdef CONSOLE_ENABLE
+    uprintf("KL: kc: %u, col: %u, row: %u, pressed: %u\n", keycode, record->event.key.col, record->event.key.row, record->event.pressed);
+#endif
     process_record_shingetakeycodes(keycode, record, SHINGETA);
     process_record_ichikawakeycodes(keycode, record, 0);
 
